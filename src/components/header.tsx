@@ -1,4 +1,4 @@
-'use client';
+"use client";
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
@@ -31,6 +31,11 @@ function getBreadcrumb(pathname: string) {
         const label = segment.charAt(0).toUpperCase() + segment.slice(1).replace(/-/g, ' ');
         return { href, label };
     });
+
+    if (pathname === '/dashboard') {
+        return [{ href: '/dashboard', label: 'Dashboard' }];
+    }
+
     return [{ href: '/dashboard', label: 'Home' }, ...breadcrumbs];
 }
 
@@ -48,7 +53,7 @@ export function Header() {
       
       <div className="hidden items-center gap-2 text-sm text-muted-foreground md:flex">
         {breadcrumbs.map((crumb, index) => (
-            <div key={crumb.href} className="flex items-center gap-2">
+            <div key={crumb.href + index} className="flex items-center gap-2">
                 {index > 0 && <ChevronRight className="h-4 w-4" />}
                 <Link href={crumb.href} className={`transition-colors ${index === breadcrumbs.length - 1 ? 'text-foreground font-medium' : 'hover:text-foreground'}`}>
                     {crumb.label}

@@ -5,6 +5,13 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Label } from "@/components/ui/label";
 import { Slider } from "@/components/ui/slider";
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog";
 import { Play } from "lucide-react";
 import { trainsets } from "@/lib/data";
 import type { Trainset } from "@/types";
@@ -12,6 +19,7 @@ import { InductionListClient } from "../induction-list/induction-list-client";
 
 export function SimulatorClient() {
     const [optimizationResult, setOptimizationResult] = useState<Trainset[] | null>(null);
+    const [isDialogOpen, setIsDialogOpen] = useState(false);
 
     const handleRunOptimization = () => {
         // Simulate a new optimization run by shuffling the data for demonstration
@@ -21,6 +29,7 @@ export function SimulatorClient() {
             rank: index + 1,
         }));
         setOptimizationResult(rankedData);
+        setIsDialogOpen(true); // Open the dialog
     };
 
     return (
@@ -62,17 +71,19 @@ export function SimulatorClient() {
                 </CardContent>
             </Card>
 
-            {optimizationResult && (
-                <Card>
-                    <CardHeader>
-                        <CardTitle>New Optimization Result</CardTitle>
-                        <CardDescription>This is the result of the new optimization based on the weights you set.</CardDescription>
-                    </CardHeader>
-                    <CardContent>
-                       <InductionListClient initialData={optimizationResult} />
-                    </CardContent>
-                </Card>
-            )}
+            <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
+              <DialogContent className="max-w-4xl">
+                <DialogHeader>
+                  <DialogTitle>New Optimization Result</DialogTitle>
+                  <CardDescription>This is the result of the new optimization based on the weights you set.</CardDescription>
+                </DialogHeader>
+                {optimizationResult && (
+                  <div className="mt-4">
+                    <InductionListClient initialData={optimizationResult} />
+                  </div>
+                )}
+              </DialogContent>
+            </Dialog>
         </div>
     );
 }

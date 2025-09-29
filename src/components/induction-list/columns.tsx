@@ -86,7 +86,10 @@ export const columns: ColumnDef<Trainset>[] = [
   {
     accessorKey: "mileage",
     header: "Mileage (km)",
-    cell: ({ row }) => <div className="text-right">{Number(row.getValue("mileage")).toLocaleString()}</div>,
+    cell: ({ row }) => {
+      const mileage = row.getValue("mileage") as number;
+      return <div className="text-right">{mileage.toLocaleString()}</div>
+    },
   },
   {
     id: "actions",
